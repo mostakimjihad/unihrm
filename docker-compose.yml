@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  odoo:
+    build: .
+    container_name: odoo17-dev
+    restart: unless-stopped
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    environment:
+      - HOST=192.168.51.102
+      - USER=odoo18
+      - PASSWORD=odoo18
+    volumes:
+      - ./custom_module:/mnt/extra-addons:delegated
+      - ./odoo.conf:/etc/odoo/odoo.conf
+      - odoo_data:/var/lib/odoo
+    command: ["odoo", "--dev=all", "-u", "all"]
+
+volumes:
+  odoo_data:
